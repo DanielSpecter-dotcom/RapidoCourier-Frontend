@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router';
 import { usePaquetes } from '../../features/paquetes/hooks/usePaquetes';
 import { PaqueteForm } from '../../features/paquetes/components/PaqueteForm';
 import { PaqueteFilters } from '../../features/paquetes/components/PaqueteFilters';
@@ -84,7 +85,16 @@ export function PaquetesPage() {
   };
 
   const columns = [
-    { header: 'Código', accessor: 'codigoRastreo', sortable: true },
+    {
+      header: 'Código',
+      accessor: 'codigoRastreo',
+      sortable: true,
+      renderCell: (row) => (
+        <Link to={`/app/paquetes/${row.id}`} className="auth-link">
+          {row.codigoRastreo}
+        </Link>
+      )
+    },
     { header: 'Descripción', accessor: 'descripcion' },
     { header: 'Origen', accessor: 'sucursalOrigen', sortable: true },
     { header: 'Destino', accessor: 'sucursalDestino', sortable: true },
