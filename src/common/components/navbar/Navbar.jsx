@@ -2,13 +2,21 @@ import React from 'react';
 import { useAuthContext } from '../../../context/AuthContext';
 import { useAuth } from '../../../features/auth/hooks/useAuth';
 
-export function Navbar() {
+export function Navbar({ onMenuClick }) {
   const { userEmail, userRole } = useAuthContext();
   const { handleLogout } = useAuth();
 
   return (
     <nav className="navbar glass">
       <div className="navbar-brand">
+        <button
+          type="button"
+          className="lg:hidden mr-1 text-2xl leading-none text-text"
+          onClick={onMenuClick}
+          aria-label="Abrir menú"
+        >
+          ☰
+        </button>
         <span className="navbar-logo-icon">🚀</span>
         <span className="navbar-title font-extrabold">RapidoCourier</span>
       </div>
