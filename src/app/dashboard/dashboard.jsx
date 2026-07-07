@@ -79,7 +79,6 @@ export function Dashboard() {
             Panel de control para la gestión de envíos y logística. Rol actual: <strong style={{ color: 'var(--color-secondary)' }}>{userRole ? userRole.replace('ROLE_', '') : ''}</strong>
           </p>
         </div>
-        <div className="dashboard-header-icon">📊</div>
       </header>
 
       {error && (

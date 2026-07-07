@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { Button } from '../../../common/components/ui/Button';
+import { useSucursales } from '../hooks/useSucursales';
 
 export function PaqueteFilters({ onFilter }) {
   const [texto, setTexto] = useState('');
   const [sucursal, setSucursal] = useState('');
   const [estado, setEstado] = useState('');
+  const { sucursales } = useSucursales();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -44,11 +46,9 @@ export function PaqueteFilters({ onFilter }) {
             style={{ width: '100%', margin: 0 }}
           >
             <option value="">Todas las sucursales</option>
-            <option value="Lima">Lima</option>
-            <option value="Arequipa">Arequipa</option>
-            <option value="Trujillo">Trujillo</option>
-            <option value="Cusco">Cusco</option>
-            <option value="Chiclayo">Chiclayo</option>
+            {sucursales.map((s) => (
+              <option key={s} value={s}>{s}</option>
+            ))}
           </select>
         </div>
 
