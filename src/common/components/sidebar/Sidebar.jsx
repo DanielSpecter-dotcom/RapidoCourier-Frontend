@@ -1,10 +1,8 @@
 import React from 'react';
 import { NavLink } from 'react-router';
-import { useAuthContext } from '../../../context/AuthContext';
+import { LayoutDashboard, Users, Package, Tag, Search } from 'lucide-react';
 
 export function Sidebar({ open = false, onClose }) {
-  const { userRole, isAdmin, isOperador } = useAuthContext();
-
   return (
     <>
       {open && (
@@ -21,7 +19,7 @@ export function Sidebar({ open = false, onClose }) {
               end
               className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
             >
-              <span className="sidebar-icon">📊</span>
+              <span className="sidebar-icon"><LayoutDashboard size={18} /></span>
               Dashboard
             </NavLink>
           </li>
@@ -30,7 +28,7 @@ export function Sidebar({ open = false, onClose }) {
               to="/app/clientes"
               className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
             >
-              <span className="sidebar-icon">👥</span>
+              <span className="sidebar-icon"><Users size={18} /></span>
               Clientes
             </NavLink>
           </li>
@@ -39,7 +37,7 @@ export function Sidebar({ open = false, onClose }) {
               to="/app/paquetes"
               className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
             >
-              <span className="sidebar-icon">📦</span>
+              <span className="sidebar-icon"><Package size={18} /></span>
               Paquetes
             </NavLink>
           </li>
@@ -48,7 +46,7 @@ export function Sidebar({ open = false, onClose }) {
               to="/app/categorias"
               className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
             >
-              <span className="sidebar-icon">🏷️</span>
+              <span className="sidebar-icon"><Tag size={18} /></span>
               Categorías
             </NavLink>
           </li>
@@ -59,7 +57,7 @@ export function Sidebar({ open = false, onClose }) {
             className="sidebar-link public-link"
             onClick={() => onClose?.()}
           >
-            <span className="sidebar-icon">🔍</span>
+            <span className="sidebar-icon"><Search size={18} /></span>
             Rastreo Público
           </NavLink>
         </div>

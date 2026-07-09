@@ -1,4 +1,5 @@
 import React from 'react';
+import { Menu, Truck } from 'lucide-react';
 import { useAuthContext } from '../../../context/AuthContext';
 import { useAuth } from '../../../features/auth/hooks/useAuth';
 
@@ -15,9 +16,9 @@ export function Navbar({ onMenuClick }) {
           onClick={onMenuClick}
           aria-label="Abrir menú"
         >
-          ☰
+          <Menu size={24} />
         </button>
-        <span className="navbar-logo-icon">🚀</span>
+        <span className="navbar-logo-icon"><Truck size={26} /></span>
         <span className="navbar-title font-extrabold">RapidoCourier</span>
       </div>
       <div className="navbar-user">

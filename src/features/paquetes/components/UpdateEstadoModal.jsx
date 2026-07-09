@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Modal } from '../../../common/components/ui/Modal';
 import { Button } from '../../../common/components/ui/Button';
 import { Badge } from '../../../common/components/ui/Badge';
@@ -58,7 +59,7 @@ export function UpdateEstadoModal({ isOpen, onClose, paquete, onUpdate }) {
               </p>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                 <Badge value={current} type="status" />
-                <span>➔</span>
+                <ArrowRight size={16} />
                 <Badge value={nextState} type="status" />
               </div>
               <div className="confirm-actions" style={{ marginTop: '0.5rem' }}>
@@ -71,8 +72,8 @@ export function UpdateEstadoModal({ isOpen, onClose, paquete, onUpdate }) {
               </div>
             </div>
           ) : (
-            <p style={{ fontSize: '0.95rem', color: 'var(--estado-entregado)', fontWeight: 600 }}>
-              ✓ Este paquete ya se encuentra en su estado final (ENTREGADO).
+            <p style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.95rem', color: 'var(--estado-entregado)', fontWeight: 600 }}>
+              <CheckCircle2 size={18} /> Este paquete ya se encuentra en su estado final (ENTREGADO).
             </p>
           )}
         </div>

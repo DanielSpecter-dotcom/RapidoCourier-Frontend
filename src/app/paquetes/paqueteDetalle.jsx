@@ -1,5 +1,6 @@
 import React from 'react';
 import { useParams, Link } from 'react-router';
+import { ArrowLeft } from 'lucide-react';
 import { usePaqueteDetalle } from '../../features/paquetes/hooks/usePaqueteDetalle';
 import { PaqueteCard } from '../../features/paquetes/components/PaqueteCard';
 import { EstadoTimeline } from '../../features/paquetes/components/EstadoTimeline';
@@ -18,7 +19,7 @@ export function PaqueteDetallePage() {
           <p className="text-muted">Información completa y trazabilidad del paquete</p>
         </div>
         <Link to="/app/paquetes">
-          <Button variant="secondary">← Volver a Paquetes</Button>
+          <Button variant="secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}><ArrowLeft size={16} /> Volver a Paquetes</Button>
         </Link>
       </div>
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { FileText, MapPin, ArrowRight, Scale, DollarSign, Banknote, Tag } from 'lucide-react';
 import { Badge } from '../../../common/components/ui/Badge';
 
 export function PaqueteCard({ paquete }) {
@@ -13,18 +14,18 @@ export function PaqueteCard({ paquete }) {
         <Badge value={paquete.estadoActual} type="status" />
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', fontSize: '0.9rem' }}>
-        <div>📝 <strong>Descripción:</strong> {paquete.descripcion || 'Sin descripción'}</div>
-        <div>📍 <strong>Ruta:</strong> {paquete.sucursalOrigen} ➔ {paquete.sucursalDestino}</div>
-        <div>⚖️ <strong>Peso:</strong> {paquete.pesoKg} Kg</div>
-        <div>💰 <strong>Valor Declarado:</strong> S/. {paquete.valorDeclarado?.toFixed(2)}</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><FileText size={16} /> <strong>Descripción:</strong> {paquete.descripcion || 'Sin descripción'}</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><MapPin size={16} /> <strong>Ruta:</strong> {paquete.sucursalOrigen} <ArrowRight size={14} /> {paquete.sucursalDestino}</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><Scale size={16} /> <strong>Peso:</strong> {paquete.pesoKg} Kg</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}><DollarSign size={16} /> <strong>Valor Declarado:</strong> S/. {paquete.valorDeclarado?.toFixed(2)}</div>
         {paquete.tarifa !== undefined && (
-          <div style={{ color: 'var(--color-secondary)', fontWeight: 600 }}>
-            💵 Tarifa: S/. {paquete.tarifa?.toFixed(2)}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--color-secondary)', fontWeight: 600 }}>
+            <Banknote size={16} /> Tarifa: S/. {paquete.tarifa?.toFixed(2)}
           </div>
         )}
         {paquete.categorias && paquete.categorias.length > 0 && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
-            🏷️ <strong>Categorías:</strong>
+            <Tag size={16} /> <strong>Categorías:</strong>
             {paquete.categorias.map((cat) => (
               <span
                 key={cat.id}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router';
+import { Search } from 'lucide-react';
 import { useRastreo } from '../../features/paquetes/hooks/useRastreo';
 import { FormInput } from '../../common/components/ui/FormInput';
 import { Button } from '../../common/components/ui/Button';
@@ -21,7 +22,7 @@ export function RastreoPage() {
   return (
     <div className="auth-card glass animate-fade-in" style={{ maxWidth: '600px', margin: '0 auto' }}>
       <div className="auth-card-header">
-        <span className="auth-logo-icon">🔍</span>
+        <span className="auth-logo-icon"><Search size={32} /></span>
         <h2 className="auth-title">Rastreo de Envíos</h2>
         <p className="text-muted">Consulta el estado en tiempo real de tu paquete con el código de rastreo</p>
       </div>

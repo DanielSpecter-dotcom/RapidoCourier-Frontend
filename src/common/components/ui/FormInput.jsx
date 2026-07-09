@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 
-export function FormInput({
+export const FormInput = forwardRef(function FormInput({
   label,
   name,
   type = 'text',
@@ -11,7 +11,7 @@ export function FormInput({
   required = false,
   disabled = false,
   ...props
-}) {
+}, ref) {
   return (
     <div className={`form-group ${error ? 'has-error' : ''}`}>
       {label && (
@@ -20,6 +20,7 @@ export function FormInput({
         </label>
       )}
       <input
+        ref={ref}
         id={name}
         name={name}
         type={type}
@@ -34,4 +35,4 @@ export function FormInput({
       {error && <span className="form-error-msg">{error}</span>}
     </div>
   );
-}
+});

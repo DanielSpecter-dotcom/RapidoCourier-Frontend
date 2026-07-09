@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router';
+import { Truck } from 'lucide-react';
 import { LoginForm } from '../../features/auth/components/LoginForm';
 
 export function LoginPage() {
   return (
     <div className="auth-card glass animate-fade-in">
       <div className="auth-card-header">
-        <span className="auth-logo-icon">🚀</span>
+        <span className="auth-logo-icon"><Truck size={32} /></span>
         <h2 className="auth-title">RapidoCourier</h2>
         <p className="text-muted">Inicia sesión para gestionar tus envíos</p>
       </div>

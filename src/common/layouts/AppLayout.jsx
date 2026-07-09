@@ -9,7 +9,7 @@ export function AppLayout() {
 
   return (
     <div className="app-layout">
-      <Navbar onMenuClick={() => setSidebarOpen(true)} />
+      <Navbar onMenuClick={() => setSidebarOpen((prev) => !prev)} />
       <div className="app-container">
         <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <main className="app-content animate-fade-in">

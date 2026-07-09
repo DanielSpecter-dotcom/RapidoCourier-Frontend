@@ -1,4 +1,5 @@
 import React from 'react';
+import { User, ArrowRight } from 'lucide-react';
 import { Badge } from '../../../common/components/ui/Badge';
 
 export function EstadoTimeline({ historial = [] }) {
@@ -19,13 +20,13 @@ export function EstadoTimeline({ historial = [] }) {
               <span className="timeline-date">
                 {new Date(item.fechaCambio || item.createdAt || Date.now()).toLocaleString()}
               </span>
-              <span className="timeline-user">
-                👤 {item.emailResponsable || item.usuarioResponsable || 'Operador'}
+              <span className="timeline-user" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
+                <User size={14} /> {item.emailResponsable || item.usuarioResponsable || 'Operador'}
               </span>
             </div>
             <div className="timeline-transition">
               <Badge value={item.estadoAnterior || 'REGISTRADO'} type="status" />
-              <span className="timeline-arrow">➔</span>
+              <span className="timeline-arrow"><ArrowRight size={16} /></span>
               <Badge value={item.estadoNuevo || 'EN_TRANSITO'} type="status" />
             </div>
             {item.observacion && (
