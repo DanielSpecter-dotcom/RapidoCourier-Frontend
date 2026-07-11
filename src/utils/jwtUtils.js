@@ -1,18 +1,17 @@
 export function decodeJwt(token) {
   try {
     if (!token) return null;
-    const base64Url = token.split('.')[1];
-    if (!base64Url) return null;
-    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-    const jsonPayload = decodeURIComponent(
-      window.atob(base64)
-        .split('')
-        .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-        .join('')
-    );
-    return JSON.parse(jsonPayload);
-  } catch (error) {
-    console.error('Failed to decode JWT token', error);
+
+    const partes = token.split('.');
+    const payload = partes[1];
+
+    if (!payload) return null;
+
+    const datos = JSON.parse(atob(payload));
+
+    return datos;
+  } catch (e) {
+    console.error('no se pudo decodificar el token', e);
     return null;
   }
 }
