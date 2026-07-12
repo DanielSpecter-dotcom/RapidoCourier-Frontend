@@ -9,7 +9,7 @@ export function ToastContainer() {
       setToasts((prev) => [...prev, newToast]);
       setTimeout(() => {
         setToasts((prev) => prev.filter((t) => t.id !== newToast.id));
-      }, 4000); // 4 seconds duration
+      }, 4000);
     });
     return unsubscribe;
   }, []);

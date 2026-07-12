@@ -25,26 +25,26 @@ export function Dashboard() {
       setLoading(true);
       setError(null);
       try {
-        // Fetch packages to count states
+        // Obtener paquetes para contar estados
         const { data: pkgData } = await buscarPaquetes();
         const pkgs = pkgData.data || [];
 
-        // Fetch clients
+        // Obtener clientes
         let clientsCount = 0;
         try {
           const { data: clientData } = await buscarClientes('');
           clientsCount = (clientData.data || []).length;
         } catch (e) {
-          console.warn('Could not fetch clients count', e);
+          console.warn('No se pudo obtener la cantidad de clientes', e);
         }
 
-        // Fetch categories
+        // Obtener categorías
         let categoriesCount = 0;
         try {
           const { data: catData } = await listarCategorias();
           categoriesCount = (catData.data || []).length;
         } catch (e) {
-          console.warn('Could not fetch categories count', e);
+          console.warn('No se pudo obtener la cantidad de categorías', e);
         }
 
         const regCount = pkgs.filter(p => p.estadoActual === 'REGISTRADO').length;
@@ -60,7 +60,7 @@ export function Dashboard() {
           totalCategorias: categoriesCount
         });
       } catch (err) {
-        console.error('Error loading dashboard metrics', err);
+        console.error('Error al cargar las métricas del panel', err);
         setError('No se pudieron cargar todas las métricas. Conectando con el servidor...');
       } finally {
         setLoading(false);

@@ -16,10 +16,10 @@ export function UpdateEstadoModal({ isOpen, onClose, paquete, onUpdate }) {
 
   if (current === 'REGISTRADO') {
     nextState = 'EN_TRANSITO';
-    actionLabel = 'Enviar a Ruta (EN_TRANSITO)';
+    actionLabel = 'Enviar a Ruta (En Tránsito)';
   } else if (current === 'EN_TRANSITO') {
     nextState = 'ENTREGADO';
-    actionLabel = 'Marcar como Entregado (ENTREGADO)';
+    actionLabel = 'Marcar como Entregado';
   }
 
   const handleTransition = async () => {

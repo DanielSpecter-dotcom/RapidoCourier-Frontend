@@ -16,7 +16,7 @@ export function useAuth() {
     try {
       const { data } = await authService.login(email, password);
       const token = data.data.token;
-      const decoded = decodeJwt(token); // extrae rol y sub del payload (sub/email y rol)
+      const decoded = decodeJwt(token); // extrae rol y sub del payload
       if (decoded) {
         login(token, decoded.rol, decoded.sub);
         navigate('/app');

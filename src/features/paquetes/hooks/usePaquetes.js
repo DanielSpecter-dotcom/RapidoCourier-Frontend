@@ -1,10 +1,10 @@
 import { useState, useCallback, useMemo } from 'react';
 import * as paqueteService from '../../../services/paqueteService';
 
-// Strict AND logic filtering (propositional logic)
+// Lógica de filtrado estricto AND (lógica proposicional)
 function applyFilters(list, { texto, sucursal, estado }) {
   return list.filter((p) => {
-    // 1. Text filter (AND logic: if text is provided, at least one subfield must match)
+    // 1. Filtro de texto (lógica AND: si se proporciona texto, al menos un subcampo debe coincidir)
     if (texto) {
       const query = texto.toLowerCase();
       const codeMatch = p.codigoRastreo?.toLowerCase().includes(query);
@@ -31,7 +31,7 @@ function applyFilters(list, { texto, sucursal, estado }) {
       }
     }
 
-    // 2. Sucursal filter (AND logic: if branch is selected, origin or destination must match)
+    // 2. Filtro de sucursal (lógica AND: si se selecciona sucursal, origen o destino debe coincidir)
     if (sucursal) {
       const matchOrigen = p.sucursalOrigen?.toLowerCase() === sucursal.toLowerCase();
       const matchDestino = p.sucursalDestino?.toLowerCase() === sucursal.toLowerCase();
@@ -40,7 +40,7 @@ function applyFilters(list, { texto, sucursal, estado }) {
       }
     }
 
-    // 3. Estado filter (AND logic: if state is selected, actual state must match)
+    // 3. Filtro de estado (lógica AND: si se selecciona estado, el estado actual debe coincidir)
     if (estado) {
       if (p.estadoActual?.toLowerCase() !== estado.toLowerCase()) {
         return false;
@@ -57,7 +57,7 @@ export function usePaquetes() {
   const [loading, setLoading]   = useState(false);
   const [error, setError]       = useState(null);
 
-  // Derived state using strict AND filters
+  // Estado derivado usando filtros estrictos AND
   const paquetes = useMemo(() => {
     return applyFilters(allPaquetes, activeFilters);
   }, [allPaquetes, activeFilters]);
@@ -66,7 +66,7 @@ export function usePaquetes() {
     setLoading(true);
     setError(null);
     try {
-      // Always fetch all packages to ensure strict client-side AND logic across the dataset
+      // Siempre obtener todos los paquetes para asegurar lógica AND estricta del lado del cliente
       const { data } = await paqueteService.buscarPaquetes({});
       console.log('DEBUG [buscarPaquetes] raw list:', data.data);
       setAllPaquetes(data.data || []);

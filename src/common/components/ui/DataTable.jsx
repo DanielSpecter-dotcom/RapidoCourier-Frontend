@@ -11,7 +11,7 @@ export function DataTable({
   const [sortDirection, setSortDirection] = useState('asc');
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Sorting
+  // Ordenamiento
   const handleSort = (key, sortable) => {
     if (!sortable) return;
     if (sortKey === key) {
@@ -30,7 +30,7 @@ export function DataTable({
       let valA = a[sortKey];
       let valB = b[sortKey];
 
-      // Handle function accessors if passed in column metadata
+      // Manejar accessors tipo función si se pasan en la metadata de columna
       const col = columns.find(c => c.accessor === sortKey);
       if (col && typeof col.renderValue === 'function') {
         valA = col.renderValue(a);
@@ -51,7 +51,7 @@ export function DataTable({
     return sorted;
   }, [data, sortKey, sortDirection, columns]);
 
-  // Pagination
+  // Paginación
   const totalPages = Math.ceil(sortedData.length / itemsPerPage);
   const paginatedData = useMemo(() => {
     const start = (currentPage - 1) * itemsPerPage;

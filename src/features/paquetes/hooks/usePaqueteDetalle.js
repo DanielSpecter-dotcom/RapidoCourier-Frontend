@@ -23,7 +23,7 @@ export function usePaqueteDetalle(id) {
           const { data: histData } = await paqueteService.obtenerHistorial(id);
           if (active) setHistorial(histData.data || []);
         } catch (histErr) {
-          console.warn('Error fetching status history', histErr);
+          console.warn('Error al obtener el historial de estados', histErr);
         }
       } catch (err) {
         if (active) setError(err.response?.data?.message || 'No se encontró el paquete solicitado');

@@ -20,7 +20,7 @@ export function Sidebar({ open = false, onClose }) {
               className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
             >
               <span className="sidebar-icon"><LayoutDashboard size={18} /></span>
-              Dashboard
+              Panel
             </NavLink>
           </li>
           <li>

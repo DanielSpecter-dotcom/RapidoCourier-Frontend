@@ -3,7 +3,7 @@ import { AppLayout }   from '../common/layouts/AppLayout';
 import { AuthLayout }  from '../common/layouts/AuthLayout';
 import { PrivateRoute } from './PrivateRoute';
 
-// Pages
+// Páginas
 import { Dashboard }   from '../app/dashboard/dashboard';
 import { LoginPage }   from '../app/auth/login';
 import { RegisterPage } from '../app/auth/register';

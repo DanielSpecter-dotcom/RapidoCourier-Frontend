@@ -23,7 +23,7 @@ export function useRastreo() {
           const { data: histData } = await paqueteService.obtenerHistorial(pkg.id);
           setHistorial(histData.data || []);
         } catch (histErr) {
-          console.warn('Error fetching status history', histErr);
+          console.warn('Error al obtener el historial de estados', histErr);
         }
       }
     } catch (err) {
